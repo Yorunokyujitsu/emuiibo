@@ -77,7 +77,7 @@ impl ApplicationArea {
     }
 }
 
-pub const ACCESS_ID_CACHE_PATH: &'static str = "sdmc:/emuiibo/access_id_cache.json";
+pub const ACCESS_ID_CACHE_PATH: &'static str = "sdmc:/config/emuiibo/access_id_cache.json";
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct AccessIdCache {

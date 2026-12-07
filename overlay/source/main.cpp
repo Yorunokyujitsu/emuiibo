@@ -83,7 +83,7 @@ namespace {
     // Defined in Makefile
     constexpr emu::Version ExpectedVersion = { VER_MAJOR, VER_MINOR, VER_MICRO, {} };
 
-    constexpr auto FavoritesFile = "sdmc:/emuiibo/overlay/favorites.txt";
+    constexpr auto FavoritesFile = "sdmc:/config/emuiibo/favorites.txt";
 
     InitializationStatus g_InitializationStatus;
     Result g_InitializationResult;
@@ -135,6 +135,9 @@ namespace {
         else {
             std::stringstream strm;
             strm << "emuiibo v" << (int)g_Version.major << "." << (int)g_Version.minor << "." << (int)g_Version.micro;
+            if(g_Version.EqualsExceptBuild(ExpectedVersion)) {
+                strm << "+r1";
+            }
             strm << " (" << (g_Version.dev_build ? "dev" : "release") << ")";
             if(g_InitializationStatus == InitializationStatus::OkVersionMismatch) {
                 strm << " (outdated, expected v" << (int)ExpectedVersion.major << "." << (int)ExpectedVersion.minor << "." << (int)ExpectedVersion.micro << ")";
@@ -261,6 +264,11 @@ namespace {
         std::ifstream favs_file(FavoritesFile);
         std::string fav_path_str;
         while(std::getline(favs_file, fav_path_str)) {
+            // Preserve favorites moved from the old SD root layout.
+            constexpr auto oldPrefix = "sdmc:/emuiibo/amiibo/";
+            if(fav_path_str.compare(0, std::char_traits<char>::length(oldPrefix), oldPrefix) == 0) {
+                fav_path_str.replace(0, std::char_traits<char>::length(oldPrefix), "sdmc:/config/emuiibo/amiibo/");
+            }
             AddFavorite(fav_path_str);
         }
     }
@@ -314,7 +322,7 @@ namespace {
 
     // Names of the virtual amiibos in a folder, saved after the folder is first listed, since reading each amiibo from the SD card
     // takes a few milliseconds (seconds for large folders). Only amiibos are stored, so other folders are always checked again
-    constexpr auto NameIndexDirectory = "sdmc:/emuiibo/overlay/cache";
+    constexpr auto NameIndexDirectory = "sdmc:/config/emuiibo/cache";
     constexpr auto NameIndexHeader = "emuiibo-name-index-v1";
 
     // Amiibo path -> name

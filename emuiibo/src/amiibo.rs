@@ -17,8 +17,8 @@ pub mod fmt;
 
 pub const APP_AREA_SIZE: usize = 0xD8;
 
-pub const VIRTUAL_AMIIBO_DIR: &'static str = "sdmc:/emuiibo/amiibo";
-pub const DEPRECATED_VIRTUAL_AMIIBO_DIR: &'static str = "sdmc:/emuiibo";
+pub const VIRTUAL_AMIIBO_DIR: &'static str = "sdmc:/config/emuiibo/amiibo";
+pub const DEPRECATED_VIRTUAL_AMIIBO_DIR: &'static str = "sdmc:/config/emuiibo";
 
 pub trait VirtualAmiiboFormat {
     fn try_load(path: String) -> Result<Self> where Self: Sized;

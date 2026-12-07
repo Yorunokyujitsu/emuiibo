@@ -12,9 +12,9 @@ pub fn exists_file(path: impl AsRef<str>) -> bool {
     }
 }
 
-pub const BASE_DIR: &'static str = "sdmc:/emuiibo";
+pub const BASE_DIR: &'static str = "sdmc:/config/emuiibo";
 
-pub const FLAGS_DIR: &'static str = "sdmc:/emuiibo/flags";
+pub const FLAGS_DIR: &'static str = "sdmc:/config/emuiibo/flags";
 
 #[inline(always)]
 pub fn make_flag_path(name: &str) -> String {
@@ -95,6 +95,7 @@ macro_rules! write_serialize_json {
 }
 
 pub fn ensure_directories() -> Result<()> {
+    let _ = fs::create_directory("sdmc:/config");
     let _ = fs::create_directory(BASE_DIR);
     let _ = fs::create_directory(amiibo::VIRTUAL_AMIIBO_DIR);
     let _ = fs::create_directory(FLAGS_DIR);

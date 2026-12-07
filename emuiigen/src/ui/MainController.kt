@@ -255,7 +255,7 @@ class MainController {
         };
 
         val pres_path = if(is_ftp) {
-            "ftp:/emuiibo/amiibo"
+            "ftp:/config/emuiibo/amiibo"
         }
         else {
             path.toString()
@@ -317,7 +317,7 @@ class MainController {
             }
 
             if(is_ftp) {
-                val ftp_base_dir = "/emuiibo/amiibo/" + base_path;
+                val ftp_base_dir = "/config/emuiibo/amiibo/" + base_path;
                 val client = FTPClient();
 
                 try {

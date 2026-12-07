@@ -1,0 +1,160 @@
+{
+    "strings": [
+        {
+            "key": "UpngInvalidFile",
+            "value": "Некоректний файл"
+        },
+        {
+            "key": "UpngUnsupportedRgbPng",
+            "value": "PNG у форматі RGB не підтримуються."
+        },
+        {
+            "key": "UpngUpscaleUnsupported",
+            "value": "Збільшення зображення заборонено."
+        },
+        {
+            "key": "UpngImageTooLarge",
+            "value": "Зображення завелике."
+        },
+        {
+            "key": "UpngImageNotFound",
+            "value": "Зображення не знайдено."
+        },
+        {
+            "key": "UpngNotPngImage",
+            "value": "Зображення не є PNG."
+        },
+        {
+            "key": "UpngMalformedPng",
+            "value": "Пошкоджений PNG."
+        },
+        {
+            "key": "UpngUnsupportedPng",
+            "value": "Цей PNG не підтримується."
+        },
+        {
+            "key": "UpngUnsupportedInterlacing",
+            "value": "Черезрядкова розгортка не підтримується."
+        },
+        {
+            "key": "UpngUnsupportedColorFormat",
+            "value": "Формат кольорів не підтримується."
+        },
+        {
+            "key": "UpngInvalidParameter",
+            "value": "Некоректний параметр."
+        },
+        {
+            "key": "EmuiiboNotPresent",
+            "value": "Схоже, emuiibo відсутній."
+        },
+        {
+            "key": "EmuiiboServiceError",
+            "value": "Помилка доступу до emuiibo:"
+        },
+        {
+            "key": "OtherServiceError",
+            "value": "Помилка доступу до служб:"
+        },
+        {
+            "key": "Help",
+            "value": "Довідка"
+        },
+        {
+            "key": "EnableEmulation",
+            "value": "Увімкнути емуляцію"
+        },
+        {
+            "key": "DisableEmulation",
+            "value": "Вимкнути емуляцію"
+        },
+        {
+            "key": "ToogleConnectVirtualAmiibo",
+            "value": "Підключити/відключити віртуальну amiibo"
+        },
+        {
+            "key": "SelectFolderVirtualAmiibo",
+            "value": "Вибрати папку/віртуальну amiibo"
+        },
+        {
+            "key": "AddFavorite",
+            "value": "Додати до обраного"
+        },
+        {
+            "key": "RemoveFavorite",
+            "value": "Видалити з обраного"
+        },
+        {
+            "key": "ResetActiveVirtualAmiibo",
+            "value": "Скинути активну віртуальну amiibo"
+        },
+        {
+            "key": "EmulationStatus",
+            "value": "Стан емуляції"
+        },
+        {
+            "key": "On",
+            "value": "увімк."
+        },
+        {
+            "key": "Off",
+            "value": "вимк."
+        },
+        {
+            "key": "CurrentGameIntercepted",
+            "value": "Поточна гра"
+        },
+        {
+            "key": "AvailableVirtualAmiibos",
+            "value": "Доступні amiibo в"
+        },
+        {
+            "key": "Intercepted",
+            "value": "перехоплюється"
+        },
+        {
+            "key": "NotIntercepted",
+            "value": "не перехоплюється"
+        },
+        {
+            "key": "NoActiveVirtualAmiibo",
+            "value": "Немає активної віртуальної amiibo"
+        },
+        {
+            "key": "Connected",
+            "value": "підключено"
+        },
+        {
+            "key": "Disconnected",
+            "value": "відключено"
+        },
+        {
+            "key": "ViewVirtualAmiibos",
+            "value": "Переглянути віртуальні amiibo"
+        },
+        {
+            "key": "ViewFavorites",
+            "value": "Переглянути обране"
+        },
+        {
+            "key": "SelectedArea",
+            "value": "Вибрана область"
+        },
+        {
+            "key": "NoVirtualAmiiboAreas",
+            "value": "Ця віртуальна amiibo не має областей."
+        },
+        {
+            "key": "EnableRandomUuid",
+            "value": "Увімкнути випадковий UUID"
+        },
+        {
+            "key": "DisableRandomUuid",
+            "value": "Вимкнути випадковий UUID"
+        },
+        {
+            "key": "RandomUuid",
+            "value": "Випадковий UUID"
+        }
+    ]
+}

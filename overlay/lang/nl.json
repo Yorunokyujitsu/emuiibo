@@ -1,0 +1,160 @@
+{
+    "strings": [
+        {
+            "key": "UpngInvalidFile",
+            "value": "Ongeldig bestand"
+        },
+        {
+            "key": "UpngUnsupportedRgbPng",
+            "value": "PNG's in RGB-formaat worden niet ondersteund."
+        },
+        {
+            "key": "UpngUpscaleUnsupported",
+            "value": "Vergroten is niet toegestaan."
+        },
+        {
+            "key": "UpngImageTooLarge",
+            "value": "Afbeelding is te groot."
+        },
+        {
+            "key": "UpngImageNotFound",
+            "value": "Afbeelding niet gevonden."
+        },
+        {
+            "key": "UpngNotPngImage",
+            "value": "Afbeelding is geen PNG."
+        },
+        {
+            "key": "UpngMalformedPng",
+            "value": "Beschadigde PNG."
+        },
+        {
+            "key": "UpngUnsupportedPng",
+            "value": "Deze PNG wordt niet ondersteund."
+        },
+        {
+            "key": "UpngUnsupportedInterlacing",
+            "value": "Interlacing wordt niet ondersteund."
+        },
+        {
+            "key": "UpngUnsupportedColorFormat",
+            "value": "Kleurformaat wordt niet ondersteund."
+        },
+        {
+            "key": "UpngInvalidParameter",
+            "value": "Ongeldige parameter."
+        },
+        {
+            "key": "EmuiiboNotPresent",
+            "value": "emuiibo lijkt niet aanwezig te zijn."
+        },
+        {
+            "key": "EmuiiboServiceError",
+            "value": "Fout bij toegang tot emuiibo:"
+        },
+        {
+            "key": "OtherServiceError",
+            "value": "Fout bij toegang tot services:"
+        },
+        {
+            "key": "Help",
+            "value": "Help"
+        },
+        {
+            "key": "EnableEmulation",
+            "value": "Emulatie inschakelen"
+        },
+        {
+            "key": "DisableEmulation",
+            "value": "Emulatie uitschakelen"
+        },
+        {
+            "key": "ToogleConnectVirtualAmiibo",
+            "value": "Virtuele amiibo verbinden/verbreken"
+        },
+        {
+            "key": "SelectFolderVirtualAmiibo",
+            "value": "Map/virtuele amiibo selecteren"
+        },
+        {
+            "key": "AddFavorite",
+            "value": "Toevoegen aan favorieten"
+        },
+        {
+            "key": "RemoveFavorite",
+            "value": "Verwijderen uit favorieten"
+        },
+        {
+            "key": "ResetActiveVirtualAmiibo",
+            "value": "Actieve virtuele amiibo resetten"
+        },
+        {
+            "key": "EmulationStatus",
+            "value": "Emulatiestatus"
+        },
+        {
+            "key": "On",
+            "value": "aan"
+        },
+        {
+            "key": "Off",
+            "value": "uit"
+        },
+        {
+            "key": "CurrentGameIntercepted",
+            "value": "Huidige game is"
+        },
+        {
+            "key": "AvailableVirtualAmiibos",
+            "value": "Beschikbare amiibo's in"
+        },
+        {
+            "key": "Intercepted",
+            "value": "onderschept"
+        },
+        {
+            "key": "NotIntercepted",
+            "value": "niet onderschept"
+        },
+        {
+            "key": "NoActiveVirtualAmiibo",
+            "value": "Geen actieve virtuele amiibo"
+        },
+        {
+            "key": "Connected",
+            "value": "verbonden"
+        },
+        {
+            "key": "Disconnected",
+            "value": "niet verbonden"
+        },
+        {
+            "key": "ViewVirtualAmiibos",
+            "value": "Virtuele amiibo's bekijken"
+        },
+        {
+            "key": "ViewFavorites",
+            "value": "Favorieten bekijken"
+        },
+        {
+            "key": "SelectedArea",
+            "value": "Geselecteerd gebied"
+        },
+        {
+            "key": "NoVirtualAmiiboAreas",
+            "value": "Deze virtuele amiibo heeft geen gebieden."
+        },
+        {
+            "key": "EnableRandomUuid",
+            "value": "Willekeurige UUID inschakelen"
+        },
+        {
+            "key": "DisableRandomUuid",
+            "value": "Willekeurige UUID uitschakelen"
+        },
+        {
+            "key": "RandomUuid",
+            "value": "Willekeurige UUID"
+        }
+    ]
+}

@@ -2,6 +2,8 @@
 #include <unordered_map>
 #include <fstream>
 #include <tr/json.hpp>
+#include <ini_funcs.hpp>
+#include <global_vars.hpp>
 
 namespace tr {
 
@@ -13,44 +15,14 @@ namespace tr {
         using LanguageStrings = std::unordered_map<std::string, std::string>;
 
         LanguageStrings g_DefaultLanguageStrings;
-        LanguageStrings g_SystemLanguageStrings;
+        LanguageStrings g_SelectedLanguageStrings;
 
         inline bool IsDefaultLanguage(const std::string &lang) {
             return lang == DefaultLanguage;
         }
 
-        std::string ConvertLanguage(const std::string &base_lang) {
-            if((base_lang == "en-US") || (base_lang == "en-GB")) {
-                return "en";
-            }
-
-            if(base_lang == "es-419") {
-                return "es";
-            }
-
-            if(base_lang == "fr-CA") {
-                return "fr";
-            }
-
-            return base_lang;
-        }
-
-        bool GetSystemLanguage(std::string &out_lang) {
-            auto ok = false;
-            if(R_SUCCEEDED(setInitialize())) {
-                u64 lang_code = 0;
-                if(R_SUCCEEDED(setGetSystemLanguage(&lang_code))) {
-                    out_lang.assign(reinterpret_cast<const char*>(&lang_code));
-                    ok = true;
-                }
-                setExit();
-            }
-
-            return ok;
-        }
-
         inline std::string MakeLanguageFilePath(const std::string &lang) {
-            return "sdmc:/emuiibo/overlay/lang/" + lang + ".json";
+            return "sdmc:/config/emuiibo/lang/" + lang + ".json";
         }
 
         bool LoadLanguageStrings(const std::string &lang, LanguageStrings &out_strs) {
@@ -85,22 +57,23 @@ namespace tr {
             return false;
         }
 
-        std::string base_lang;
-        if(!GetSystemLanguage(base_lang)) {
-            return false;
-        }
-        const auto lang = ConvertLanguage(base_lang);
-        if(!IsDefaultLanguage(lang)) {
-            // If loading fails, default strings will be used
-            LoadLanguageStrings(lang, g_SystemLanguageStrings);
+        g_SelectedLanguageStrings.clear();
+
+        // Use Ultrahand's selected language; English is the fallback.
+        const auto configured_lang = ult::parseValueFromIniSection(
+            ult::ULTRAHAND_CONFIG_INI_PATH, ult::ULTRAHAND_PROJECT_NAME, ult::DEFAULT_LANG_STR);
+        if(!configured_lang.empty() && !IsDefaultLanguage(configured_lang)) {
+            if(!LoadLanguageStrings(configured_lang, g_SelectedLanguageStrings)) {
+                g_SelectedLanguageStrings.clear();
+            }
         }
 
         return true;
     }
 
     std::string Translate(const std::string &key) {
-        if(g_SystemLanguageStrings.count(key)) {
-            return g_SystemLanguageStrings.at(key);
+        if(g_SelectedLanguageStrings.count(key)) {
+            return g_SelectedLanguageStrings.at(key);
         }
         else if(g_DefaultLanguageStrings.count(key)) {
             return g_DefaultLanguageStrings.at(key);

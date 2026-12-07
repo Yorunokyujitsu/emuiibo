@@ -40,8 +40,8 @@ include $(DEVKITPRO)/libnx/switch_rules
 APP_TITLE	:= 	emuiibo
 VER_MAJOR	:=	1
 VER_MINOR	:=	2
-VER_MICRO	:=	0
-APP_VERSION :=	$(VER_MAJOR).$(VER_MINOR).$(VER_MICRO)
+VER_MICRO	:=	1
+APP_VERSION :=	$(VER_MAJOR).$(VER_MINOR).$(VER_MICRO)+r1
 TARGET		:=	$(APP_TITLE)
 BUILD		:=	build
 SOURCES		:=	source source/emu source/tr source/ui
@@ -61,6 +61,10 @@ CFLAGS	:=	-g -Wall -O2 -ffunction-sections -fdata-sections -flto=auto \
 			$(ARCH) $(DEFINES)
 
 CFLAGS	+=	$(INCLUDE) -D__SWITCH__ -DVER_MAJOR=$(VER_MAJOR) -DVER_MINOR=$(VER_MINOR) -DVER_MICRO=$(VER_MICRO)
+
+# Enable appearance overriding
+UI_OVERRIDE_PATH := /config/emuiibo/
+CFLAGS += -DUI_OVERRIDE_PATH="\"$(UI_OVERRIDE_PATH)\""
 
 CXXFLAGS	:= $(CFLAGS) -fexceptions -std=gnu++20
 

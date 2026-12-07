@@ -36,7 +36,7 @@ pub fn generate_random_mii() -> Result<mii::CharInfo> {
 }
 
 const MII_SOURCE_FLAG: mii::SourceFlag = mii::SourceFlag::Database();
-pub const EXPORTED_MIIS_DIR: &'static str = "sdmc:/emuiibo/miis";
+pub const EXPORTED_MIIS_DIR: &'static str = "sdmc:/config/emuiibo/miis";
 
 pub fn export_miis() -> Result<()> {
     let mii_count = get_database_service()?.get_count(MII_SOURCE_FLAG)?;

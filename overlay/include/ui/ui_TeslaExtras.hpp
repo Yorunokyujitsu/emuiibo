@@ -393,7 +393,9 @@ namespace ui {
             }
 
             virtual void draw(tsl::gfx::Renderer *renderer) override {
-                if (!ult::limitedMemory && !ult::refreshWallpaper.load(std::memory_order_acquire) && !ult::wallpaperData.empty() && ult::correctFrameSize)
+                if (renderer->drawGlassBackdrop()) {
+                    // frosted glass backdrop drawn (replaces wallpaper/background fill)
+                } else if (!ult::limitedMemory && !ult::refreshWallpaper.load(std::memory_order_acquire) && !ult::wallpaperData.empty() && ult::correctFrameSize)
                     renderer->drawWallpaper();
                 else
                     renderer->fillScreen(a(tsl::defaultBackgroundColor));

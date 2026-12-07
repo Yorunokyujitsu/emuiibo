@@ -10,7 +10,7 @@ static G_CAN_LOG: AtomicBool = AtomicBool::new(false);
 static G_LOG_FILE: sync::Mutex<Option<FileAccessor>> = sync::Mutex::new(None);
 
 const LOG_FLAG: &str = "log";
-const LOG_FILE: &str = "sdmc:/emuiibo/emuiibo.log";
+const LOG_FILE: &str = "sdmc:/config/emuiibo/emuiibo.log";
 
 pub fn initialize() -> Result<()> {
     let can_log = fsext::has_flag(LOG_FLAG);

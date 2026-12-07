@@ -62,6 +62,8 @@ Extract all ZIP files and copy the folders on your SD card. It should look like 
 
 - *emuiibo*: `sd:/atmosphere/contents/0100000000000352/exefs.nsp` and `/flags` folder
 - *emuiibo overlay*: `sd:/switch/.overlays/emuiibo.ovl`
+
+This build stores emuiibo data in `sd:/config/emuiibo/` and languages in `sd:/config/emuiibo/lang/`. When upgrading, back up the old `sd:/emuiibo/` folder and manually move its contents into `sd:/config/emuiibo/`. Move `overlay/favorites.txt` to `favorites.txt` in the new base directory. Use the new bundled language files; the old overlay cache can be omitted because it is rebuilt automatically. Do not overwrite existing amiibo data without a backup.
 - *Ultrahand Overlay*: `sd:/switch/.overlays/ovlmenu.ovl`
 - *nx-ovlloader*: `sd:/atmosphere/contents/420000000007E51A/exefs.nsp` and `/flags` folder
 
@@ -69,7 +71,7 @@ Always keep in mind that (if these contents were placed without turning off the 
 
 ## Virtual amiibos
 
-Virtual amiibos go inside `sd:/emuiibo/amiibo`. For instance, an amiibo named `MyMario` would be `sd:/emuiibo/amiibo/MyMario/<amiibo content>`. They can go inside sub-directories, like `sd:/emuiibo/amiibo/SSBU/Yoshi`.
+Virtual amiibos go inside `sd:/config/emuiibo/amiibo`. For instance, an amiibo named `MyMario` would be `sd:/config/emuiibo/amiibo/MyMario/<amiibo content>`. They can go inside sub-directories, like `sd:/config/emuiibo/amiibo/SSBU/Yoshi`.
 
 A virtual amiibo is detected by emuiibo based on two aspects: a `amiibo.json` and a `amiibo.flag` file must exist inside the virtual amiibo's folder mentioned above. If (for whatever reason) you would like to disable a virtual amiibo from being recognised by emuiibo, just remove the flag file, and create it again to enable it.
 
@@ -99,7 +101,7 @@ While old emuiibo formats are supported and converted to the current format (see
 
 > Note: emuiigen is made to work on Java 11+!
 
-Now you can copy the generated amiibo folder onto your SD card, in `sd:/emuiibo/amiibo` or in any subdirectories inside it!
+Now you can copy the generated amiibo folder onto your SD card, in `sd:/config/emuiibo/amiibo` or in any subdirectories inside it!
 
 ### Supported figures
 
@@ -146,7 +148,7 @@ You can see/control the following options in the top part of the overlay:
 
 - **Random UUID (on/off)**: when a virtual amiibo is selected, this will toggle the random UUID option on the amiibo (see above), which will make emuiibo use randomized UUIDs any time a game accesses the amiibo.
 
-In the main menu of the bottom part, You can browse virtual amiibos (and thus select them) through the (sub)directories in `sd:/emuiibo/amiibo`. You can also mark some of them as favorites, which can be easily accessed from a separate menu below.
+In the main menu of the bottom part, You can browse virtual amiibos (and thus select them) through the (sub)directories in `sd:/config/emuiibo/amiibo`. You can also mark some of them as favorites, which can be easily accessed from a separate menu below.
 
 After you selected an amiibo, you can see it's selected on top in the overlay and that it is *connected*.
 A virtual amiibo being **connected** is the equivalent of holding a real amiibo figurine/card on the NFC point. To **disconnect** the amiibo (the equivalent of removing a real amiibo from the NFC point), just select the same amiibo again.
@@ -167,7 +169,7 @@ To go back in the menus, just press **B** button.
 
 - This is the list of actions emuiibo will automatically do when booting the console:
 
-  - Console miis are saved at `sd:/emuiibo/miis/<index>`, both their name (in a text file since it might not be ASCII) and their data as a `mii-charinfo.bin` file.
+  - Console miis are saved at `sd:/config/emuiibo/miis/<index>`, both their name (in a text file since it might not be ASCII) and their data as a `mii-charinfo.bin` file.
 
   - Old amiibo formats (raw bin dumps and old virtual amiibo formats) are automatically converted to the modern format:
 
